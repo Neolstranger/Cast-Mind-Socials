@@ -1,17 +1,13 @@
-import { useState } from "react";
 import Navbar from "./Navbar";
 import BrowseCategories from "./BrowseCategories";
+import { useTheme } from "./ThemeContext";
 
 function CategoriesPage() {
-    const [darkMode, setDarkMode] = useState(true);
+    const { darkMode, setDarkMode } = useTheme();
 
     return (
         <div className={darkMode ? "app dark" : "app light"}>
-            <Navbar
-                darkMode={darkMode}
-                setDarkMode={setDarkMode}
-            />
-
+            <Navbar />
             <BrowseCategories />
         </div>
     );

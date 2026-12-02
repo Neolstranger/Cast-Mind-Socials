@@ -1,6 +1,8 @@
-
+import Navbar from "./Navbar";
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { useTheme } from "./ThemeContext";
+
 
 const platforms = {
     instagram: {
@@ -100,10 +102,23 @@ const listings = [
         created: "Online",
         price: 40000,
         badge: "Service"
+    },{
+        id: 7,
+        platform: "facebook",
+        type: "Growth Service",
+        title: "Engagement Boost Service",
+        description: "Improve your content strategy and audience reach.",
+        followers: "5 posts",
+        engagement: "3 days",
+        created: "Online",
+        price: 40000,
+        badge: "Service"
     }
+
 ];
 
 function PlatformPage() {
+   const { darkMode, setDarkMode } = useTheme();
     const { platformName } = useParams();
 
     const currentPlatform = platforms[platformName?.toLowerCase()];
@@ -166,22 +181,25 @@ function PlatformPage() {
     }
 
     return (
-        
-        <main className="platform-page">
+        <>
+         <div className={darkMode ? "app dark" : "app light"}>
+        <Navbar />
+
+        <main className="platform-page" style={{boxSizing:"border-box", padding:'0'}}>
 
             
 
             <section
                 className="platform-hero"
-                style={{ background: currentPlatform.gradient }}
+                style={{ background: currentPlatform.gradient,boxSizing:"border-box", padding:' 0 70px' }}
             >
                 <div className="platform-hero-content">
 
-                    <Link to="/" className="back-link">
+                    <Link style={{textDecoration:"none", color:"white"}} to="/categories" className="back-link">
                         ← Back to categories
                     </Link>
 
-                    <div className="platform-title">
+                    <div className="platform-title" >
                         <div className="platform-logo">
                             {currentPlatform.icon}
                         </div>
@@ -214,9 +232,9 @@ function PlatformPage() {
             </section>
 
 
-            {/* FILTER SECTION */}
+            
 
-            <section className="platform-content">
+            <section className="platform-content" style={{padding:'0 70px'}}>
 
                 <div className="platform-filters">
 
@@ -255,7 +273,7 @@ function PlatformPage() {
                 </div>
 
 
-                {/* LISTINGS */}
+                
 
                 <div className="platform-listing-heading">
                     <div>
@@ -268,63 +286,75 @@ function PlatformPage() {
 
                 <div className="platform-listing-grid">
 
-                    {filteredListings.map((item) => (
+                    <div className="platform-listing-grid">
 
-                        <div className="platform-listing-card" key={item.id}>
+    {filteredListings.map((item) => (
+        <div className="platform-listing-card" key={item.id}>
 
-                            <div className="platform-listing-top">
-                                <span>
-                                    {currentPlatform.icon} {currentPlatform.name}
-                                    {" · "}{item.type}
-                                </span>
+            <div className="platform-listing-top">
+                <span className="listing-platform">
+                    {currentPlatform.icon} {currentPlatform.name}
+                </span>
 
-                                <small>{item.badge}</small>
-                            </div>
+                <span className="listing-badge">
+                    {item.badge}
+                </span>
+            </div>
 
-                            <h3>{item.title}</h3>
+            <div className="listing-card-content">
 
-                            <p className="platform-description">
-                                {item.description}
-                            </p>
+                <h3>{item.title}</h3>
 
-                            <div className="platform-stats">
+                <p className="platform-description">
+                    {item.description}
+                </p>
 
-                                <div>
-                                    <strong>{item.followers}</strong>
-                                    <small>Followers / Details</small>
-                                </div>
+                <div className="platform-stats">
 
-                                <div>
-                                    <strong>{item.engagement}</strong>
-                                    <small>Engagement / Delivery</small>
-                                </div>
+                    <div>
+                        <strong>{item.followers}</strong>
+                        <small>Followers</small>
+                    </div>
 
-                                <div>
-                                    <strong>{item.created}</strong>
-                                    <small>Created / Type</small>
-                                </div>
+                    <div>
+                        <strong>{item.engagement}</strong>
+                        <small>Engagement</small>
+                    </div>
 
-                            </div>
+                    <div>
+                        <strong>{item.created}</strong>
+                        <small>Account age</small>
+                    </div>
 
-                            <div className="platform-card-bottom">
+                </div>
 
-                                <strong>
-                                    ₦{item.price.toLocaleString("en-NG")}
-                                </strong>
+            </div>
 
-                                <button>View listing →</button>
+            <div className="platform-card-bottom">
 
-                            </div>
+                <div>
+                    <small>Asking price</small>
+                    <strong>
+                        ₦{item.price.toLocaleString("en-NG")}
+                    </strong>
+                </div>
 
-                        </div>
+                <button className="view-listing-btn">
+                    View Listing →
+                </button>
 
-                    ))}
+            </div>
 
-                    {filteredListings.length === 0 && (
-                        <p className="no-listings">
-                            No listings match your search.
-                        </p>
-                    )}
+        </div>
+    ))}
+
+    {filteredListings.length === 0 && (
+        <p className="no-listings">
+            No listings match your search.
+        </p>
+    )}
+
+</div>
 
                 </div>
 
@@ -362,8 +392,9 @@ function PlatformPage() {
             </section>
 
         </main>
+        </div>
  
-        
+        </>
            );
 }
 

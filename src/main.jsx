@@ -1,11 +1,14 @@
 
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import React from "react";
+import ReactDOM from "react-dom/client";
+import AppRoutes from "./Routes";
+import { ThemeProvider } from "./ThemeContext";
 import "./index.css";
-import AppRoutes from "./Routes.jsx";
 
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <AppRoutes />
-  </StrictMode>
+ReactDOM.createRoot(document.getElementById("root")).render(
+    <React.StrictMode>
+        <ThemeProvider>
+            <AppRoutes />
+        </ThemeProvider>
+    </React.StrictMode>
 );

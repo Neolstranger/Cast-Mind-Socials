@@ -5,6 +5,7 @@ import CategoriesPage from "./CategoriesPage.jsx";
 import PlatformPage from "./PlatformPage.jsx";
 import About from "./About.jsx";
 import Contact from "./Contact-us.jsx";
+import Form from "./login.jsx";
 
 function AppRoutes() {
   return (
@@ -18,6 +19,7 @@ function AppRoutes() {
         />
         <Route path="/about" element={<About />} />
         <Route path="/contact-us" element={<Contact />} />
+        <Route path="/login" element={<Form />} />
       </Routes>
     </BrowserRouter>
   );
