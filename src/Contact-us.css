@@ -1,0 +1,172 @@
+
+.support {
+    padding: 80px 8%;
+}
+
+.support-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.support-heading span {
+    color: #10B981;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.support-heading h1 {
+    font-size: 48px;
+    margin: 15px 0;
+}
+
+.support-heading p,
+.chat-support p {
+    color: #999;
+    line-height: 1.7;
+}
+
+.support-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto 35px;
+}
+.chat-support,
+.contact-form-container {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 940px;
+    box-sizing: border-box;
+    margin: 35px auto 0;
+    padding: 30px;
+    border: 1px solid #10B981;
+    border-radius: 15px;
+    background: rgba(16, 185, 129, 0.04);
+}
+.chat-support h2,
+.contact-form-container h2 {
+    margin-bottom: 15px;
+}
+
+.chat-support a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #10B981;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.chat-support a:hover {
+    text-decoration: underline;
+}
+
+.contact-form-container {
+    max-width: 940px;
+    margin: auto;
+}
+
+.contact-form-container > p {
+    color: #999;
+    margin-bottom: 25px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-form-row {
+    display: flex;
+    gap: 18px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    border: 1px solid #444;
+    border-radius: 9px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #10B981;
+}
+
+.contact-form button {
+    padding: 15px;
+    background: #10B981;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.contact-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+    .support {
+        padding: 55px 5%;
+    }
+
+    .support-heading h1 {
+        font-size: 36px;
+    }
+
+    .support-options {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-row {
+        flex-direction: column;
+    }
+}
+/* Dark mode */
+.app.dark .chat-support,
+.app.dark .contact-form-container {
+    background: #111a16;
+    color: #ffffff;
+}
+
+.app.dark .support-heading h1,
+.app.dark .contact-form-container h2,
+.app.dark .chat-support h2 {
+    color: #ffffff;
+}
+
+/* Light mode */
+.app.light .chat-support,
+.app.light .contact-form-container {
+    background: #ffffff;
+    color: #17211d;
+}
+
+.app.light .support-heading h1,
+.app.light .contact-form-container h2,
+.app.light .chat-support h2 {
+    color: #17211d;
+}
+/* Contact page dark mode */
+.app.dark .support {
+    background: #0B0F19;
+    color: #ffffff;
+}
+
+/* Contact page light mode */
+.app.light .support {
+    background: #f4f7f6;
+    color: #17211d;
+}

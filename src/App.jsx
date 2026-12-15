@@ -9,14 +9,7 @@ import Footer from "./Footer";
 
 function App() {
     const { darkMode, setDarkMode } = useTheme();
-    // const paystackInstance = new PaystackPop();
-    // const onSuccess = transaction => alert(`Succesful! Ref: ${transaction.reference}`);
-    // paystackInstance.newTransaction({
-    //     key: 'pk_test_TYooMQauvdEDq54NiTphI7jx',
-    //     email: 'demo@paystack.com',
-    //     amount: 10000,
-    //     onSuccess
-    // });
+    
 
 
     return (

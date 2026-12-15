@@ -4,6 +4,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import "./CreateListing.css";
 import { useTheme } from "./ThemeContext";
+import toast from "react-hot-toast";
 
 function CreateListing( )  {
      const { darkMode } = useTheme();
@@ -30,12 +31,12 @@ async function handleSubmit(e) {
     const token = localStorage.getItem("token");
 
     if (!token) {
-        alert("Please log in first");
+        toast.error("Please log in first");
         return;
     }
 
     if (!image) {
-        alert("Please select an image");
+        toast.error("Please select an image");
         return;
     }
 
@@ -85,7 +86,7 @@ async function handleSubmit(e) {
             throw new Error(listingData.message || "Listing creation failed");
         }
 
-        alert("Listing created successfully!");
+        toast.success("Listing created successfully!");
 
         // Clear form
         setTitle("");
@@ -97,13 +98,14 @@ async function handleSubmit(e) {
 
     } catch (error) {
         console.error(error);
-        alert(error.message || "Something went wrong");
+        toast.error(error.message || "Something went wrong");
     }
 }
 
     return (
        <div className={darkMode ? "create-listing dark" : "create-listing light"}>
     <Navbar  />
+    
 
             <div className="create-container">
                 <h1>Create a Listing</h1>

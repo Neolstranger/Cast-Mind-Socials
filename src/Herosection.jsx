@@ -1,6 +1,17 @@
 import './index.css'
+import { useState } from 'react';
+import { useNavigate } from "react-router-dom";
 
 function Hero() {
+    const [searchTerm, setSearchTerm] = useState("");
+    const navigate = useNavigate();
+     function handleSearch(e) {
+        e.preventDefault();
+
+        if (!searchTerm.trim()) return;
+
+        navigate(`/categories?search=${encodeURIComponent(searchTerm)}`);
+    }
     return (
         <>
             <div className="hero">
@@ -8,7 +19,21 @@ function Hero() {
                     <span>Castmind socials</span>
                     <h1>Find your next social media asset.</h1>
                     <p>Explore social media pricing and digital growth services in one platform </p>
-                    <div className='searchBox'><input placeholder="search TikTok accounts,instagram accounts,youtube.." /><button id="but3">search</button></div>
+                   <form
+    className="searchBox"
+    onSubmit={handleSearch}
+>
+    <input
+        type="text"
+        placeholder="Search TikTok accounts, Instagram accounts, YouTube..."
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+    />
+
+    <button id="but3" type="submit">
+        Search
+    </button>
+</form>
                     <div style={{ display: "flex", gap: '30px' }}>
                         <div><h3>6 platforms</h3><p>one marketplace</p></div>
                         <div><h3>Early discovery</h3><p>search and filter</p></div>

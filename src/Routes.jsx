@@ -8,11 +8,22 @@ import Contact from "./Contact-us.jsx";
 import Form from "./login.jsx";
 import CreateListing from "./CreateListing.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
+import Signup from "./Signup.jsx";
+import AdminRoute from "./AdminRoutes.jsx";
+import AdminDashboard from "./AdminDashboard.jsx";
 
 function AppRoutes({ darkMode, setDarkMode }) {
   return (
     <BrowserRouter>
       <Routes>
+        <Route
+          path="/admin-dashboard"
+          element={
+            <AdminRoute>
+              <AdminDashboard />
+            </AdminRoute>
+          }
+        />
         <Route path="/" element={<App />} />
         <Route path="/categories" element={<CategoriesPage />} />
         <Route
@@ -22,18 +33,19 @@ function AppRoutes({ darkMode, setDarkMode }) {
         <Route path="/about" element={<About />} />
         <Route path="/contact-us" element={<Contact />} />
         <Route path="/login" element={<Form />} />
+        <Route path="/signup" element={<Signup />} />
         <Route
-    path="/listing"
-    element={
-        <ProtectedRoute>
-            <CreateListing
+          path="/listing"
+          element={
+            <ProtectedRoute>
+              <CreateListing
                 darkMode={darkMode}
                 setDarkMode={setDarkMode}
-            />
-        </ProtectedRoute>
-    }
-/>
-    
+              />
+            </ProtectedRoute>
+          }
+        />
+
       </Routes>
     </BrowserRouter>
   );

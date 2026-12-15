@@ -1,20 +1,44 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import green_logo from "./assets/green_logo.png";
 import black_logo from "./assets/black_logo.png";
 import "./index.css";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate,Link } from "react-router-dom";
 import { useTheme } from "./ThemeContext";
 
 
 
 function Navbar() {
-    const [menuOpen, setMenuOpen] = useState(false);
-    const { darkMode, setDarkMode } = useTheme();
-    const navigate = useNavigate();
-    const user = JSON.parse(localStorage.getItem("user") || "null");
+    const [user, setUser] = useState(() =>
+        JSON.parse(localStorage.getItem("user") || "null")
+    );
+
+    useEffect(() => {
+        function updateUser() {
+            setUser(JSON.parse(localStorage.getItem("user") || "null"));
+        }
+
+        window.addEventListener("authChanged", updateUser);
+
+        return () => {
+            window.removeEventListener("authChanged", updateUser);
+        };
+    }, []);
 
     const canCreateListing =
         user?.role === "seller" || user?.role === "admin";
+    const [menuOpen, setMenuOpen] = useState(false);
+    const { darkMode, setDarkMode } = useTheme();
+    const navigate = useNavigate();
+
+    function handleLogout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    setUser(null);
+    setMenuOpen(false);
+
+    navigate("/login");
+}
 
     function toggleTheme() {
         setDarkMode(!darkMode);
@@ -40,6 +64,11 @@ function Navbar() {
 
             <div className={`nav-menu ${menuOpen ? "show" : ""}`}>
                 <ul className="navlink">
+                    {user?.role === "admin" && (
+    <li>
+        <Link to="/admin-dashboard">Admin Dashboard</Link>
+    </li>
+)}
                     <NavLink to="/">Home</NavLink>
                     <NavLink to="/about">About us</NavLink>
                     <NavLink to="/categories" onClick={closeMenu}>Categories</NavLink>
@@ -60,9 +89,21 @@ function Navbar() {
                         {darkMode ? "☀ Light mode" : "☾ Dark mode"}
                     </button>
 
-                    <button id="but1" onClick={() =>
-                        navigate("/login")}>login</button>
-                    <button id="but2">Sign up</button>
+                  {user ? (
+    <button id="but1" onClick={handleLogout}>
+        Logout
+    </button>
+) : (
+    <>
+        <button id="but1" onClick={() => navigate("/login")}>
+            Login
+        </button>
+
+        <button id="but2" onClick={() => navigate("/signup")}>
+            Sign up
+        </button>
+    </>
+)}
                 </div>
             </div>
         </nav>
