@@ -1,28 +1,32 @@
 
 import { Link } from "react-router-dom";
+import { FaFacebook } from "react-icons/fa";
+import { SlSocialInstagram } from "react-icons/sl";
+import { SiTiktok } from "react-icons/si";
+import { FaYoutube } from "react-icons/fa6";
 
 const categories = [
     {
         name: "Instagram",
-        icon: "📸",
+        icon: <SlSocialInstagram />,
         description: "Profiles & services",
         link: "/platform/instagram"
     },
     {
         name: "TikTok",
-        icon: "🎵",
+        icon:  <SiTiktok />,
         description: "Accounts & services",
         link: "/platform/tiktok"
     },
     {
         name: "YouTube",
-        icon: "▶️",
+        icon:  <FaYoutube />,
         description: "Channels & services",
         link: "/platform/youtube"
     },
     {
         name: "Facebook",
-        icon: "f",
+        icon: <FaFacebook />,
         description: "Pages & services",
         link: "/platform/facebook"
     }

@@ -1,6 +1,7 @@
 
 import Navbar from "./Navbar";
 import { useTheme } from "./ThemeContext";
+import Footer from "./Footer";
 
 function About() {
     const { darkMode } = useTheme();
@@ -17,6 +18,7 @@ function About() {
                     discover social media accounts and digital growth services.
                 </p>
             </section>
+            <Footer />
         </div>
     );
 }

@@ -5,6 +5,7 @@ import Hero from "./Herosection";
 import "./index.css";
 import FeaturedListings from "./Listing";
 import PaystackPop from '@paystack/inline-js';
+import Footer from "./Footer";
 
 function App() {
     const { darkMode, setDarkMode } = useTheme();
@@ -25,6 +26,7 @@ function App() {
             <Hero />
             <FeaturedListings darkMode={darkMode}
                 setDarkMode={setDarkMode} />
+            <Footer />
         </div>
     );
 }

@@ -1,132 +1,78 @@
 import Navbar from "./Navbar";
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useTheme } from "./ThemeContext";
+import { FaFacebook } from "react-icons/fa";
+import { SlSocialInstagram } from "react-icons/sl";
+import { SiTiktok } from "react-icons/si";
+import { FaYoutube } from "react-icons/fa6";
+import Footer from "./Footer";
 
 
 const platforms = {
     instagram: {
         name: "Instagram",
-        icon: "◎",
+        icon: <SlSocialInstagram />,
         gradient: "linear-gradient(120deg, #6938ef, #d629a8, #ff8a36)"
     },
 
     tiktok: {
         name: "TikTok",
-        icon: "♪",
+        icon: <SiTiktok />,
         gradient: "linear-gradient(120deg, #111827, #164e63, #db2777)"
     },
 
     youtube: {
         name: "YouTube",
-        icon: "▶",
+        icon: <FaYoutube />,
         gradient: "linear-gradient(120deg, #991b1b, #ef4444, #f97316)"
     },
 
     facebook: {
         name: "Facebook",
-        icon: "f",
+        icon: <FaFacebook />,
         gradient: "linear-gradient(120deg, #123c91, #2563eb, #60a5fa)"
     }
 };
 
-const listings = [
-    {
-        id: 1,
-        platform: "instagram",
-        type: "Account",
-        title: "Fashion & Lifestyle Profile",
-        description: "Active lifestyle page with an engaged audience.",
-        followers: "48.5K",
-        engagement: "5.1%",
-        created: "2021",
-        price: 250000,
-        badge: "Verified"
-    },
-    {
-        id: 2,
-        platform: "instagram",
-        type: "Account",
-        title: "Travel & Adventure Page",
-        description: "Stunning travel content and audience details.",
-        followers: "72K",
-        engagement: "6.7%",
-        created: "2020",
-        price: 320000,
-        badge: "Verified"
-    },
-    {
-        id: 3,
-        platform: "instagram",
-        type: "Account",
-        title: "Beauty & Skincare Profile",
-        description: "Growing beauty community.",
-        followers: "91K",
-        engagement: "5.9%",
-        created: "2019",
-        price: 280000,
-        badge: "Popular"
-    },
-    {
-        id: 4,
-        platform: "instagram",
-        type: "Account",
-        title: "Entertainment Blog",
-        description: "Viral content page with high reach.",
-        followers: "66K",
-        engagement: "7.2%",
-        created: "2021",
-        price: 300000,
-        badge: "Verified"
-    },
-    {
-        id: 5,
-        platform: "instagram",
-        type: "Growth Service",
-        title: "Instagram Growth Package",
-        description: "Content strategy and audience development consultation.",
-        followers: "1:1",
-        engagement: "24–72h",
-        created: "Online",
-        price: 45000,
-        badge: "Service"
-    },
-    {
-        id: 6,
-        platform: "instagram",
-        type: "Growth Service",
-        title: "Engagement Boost Service",
-        description: "Improve your content strategy and audience reach.",
-        followers: "5 posts",
-        engagement: "3 days",
-        created: "Online",
-        price: 40000,
-        badge: "Service"
-    },{
-        id: 7,
-        platform: "facebook",
-        type: "Growth Service",
-        title: "Engagement Boost Service",
-        description: "Improve your content strategy and audience reach.",
-        followers: "5 posts",
-        engagement: "3 days",
-        created: "Online",
-        price: 40000,
-        badge: "Service"
-    }
-
-];
+const listings = []
 
 function PlatformPage() {
-   const { darkMode, setDarkMode } = useTheme();
+   const { darkMode } = useTheme();
     const { platformName } = useParams();
-
     const currentPlatform = platforms[platformName?.toLowerCase()];
+    const [listings, setListings] = useState([]);
+const [loading, setLoading] = useState(true);
+const [error, setError] = useState("");
 
-    const [search, setSearch] = useState("");
-    const [listingType, setListingType] = useState("All listing types");
-    const [sortBy, setSortBy] = useState("Featured");
-    const [maxPrice, setMaxPrice] = useState("Any price");
+const [search, setSearch] = useState("");
+const [listingType, setListingType] = useState("All listing types");
+const [sortBy, setSortBy] = useState("Featured");
+const [maxPrice, setMaxPrice] = useState("Any price");
+useEffect(() => {
+    const fetchListings = async () => {
+        try {
+            const response = await fetch(
+                "https://cast-mind-socials-backend-1.onrender.com/api/listings"
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Failed to load listings");
+            }
+
+            setListings(data.listings);
+
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    fetchListings();
+}, []);
 
     if (!currentPlatform) {
         return <h2>Platform not found</h2>;
@@ -134,7 +80,7 @@ function PlatformPage() {
 
     // Get listings for the selected platform
     let filteredListings = listings.filter((item) => {
-        return item.platform === platformName.toLowerCase();
+       return item.category?.toLowerCase() === platformName.toLowerCase();
     });
 
     // Search listings
@@ -285,115 +231,89 @@ function PlatformPage() {
                 </div>
 
                 <div className="platform-listing-grid">
+                    {loading && <p>Loading listings...</p>}
 
-                    <div className="platform-listing-grid">
+{error && <p className="error-message">{error}</p>}
+{filteredListings.map((item) => (
+    <div className="platform-listing-card" key={item._id}>
 
-    {filteredListings.map((item) => (
-        <div className="platform-listing-card" key={item.id}>
+        <div className="platform-listing-top">
+            <span className="listing-platform">
+                {currentPlatform.icon} {currentPlatform.name}
+            </span>
 
-            <div className="platform-listing-top">
-                <span className="listing-platform">
-                    {currentPlatform.icon} {currentPlatform.name}
-                </span>
+            <span className="listing-badge">
+                Available
+            </span>
+        </div>
 
-                <span className="listing-badge">
-                    {item.badge}
-                </span>
-            </div>
+        <div className="listing-card-content">
 
-            <div className="listing-card-content">
+            <img
+                src={item.image}
+                alt={item.title}
+                className="listing-image"
+            />
 
-                <h3>{item.title}</h3>
+            <h3>{item.title}</h3>
 
-                <p className="platform-description">
-                    {item.description}
-                </p>
+            <p className="platform-description">
+                {item.description}
+            </p>
 
-                <div className="platform-stats">
-
-                    <div>
-                        <strong>{item.followers}</strong>
-                        <small>Followers</small>
-                    </div>
-
-                    <div>
-                        <strong>{item.engagement}</strong>
-                        <small>Engagement</small>
-                    </div>
-
-                    <div>
-                        <strong>{item.created}</strong>
-                        <small>Account age</small>
-                    </div>
-
+            <div className="platform-stats">
+                <div>
+                    <strong>{item.seller?.name || "Seller"}</strong>
+                    <small>Seller</small>
                 </div>
-
-            </div>
-
-            <div className="platform-card-bottom">
 
                 <div>
-                    <small>Asking price</small>
                     <strong>
-                        ₦{item.price.toLocaleString("en-NG")}
+                        {new Date(item.createdAt).toLocaleDateString()}
                     </strong>
+                    <small>Date posted</small>
                 </div>
-
-                <button className="view-listing-btn">
-                    View Listing →
-                </button>
-
             </div>
 
         </div>
-    ))}
 
-    {filteredListings.length === 0 && (
-        <p className="no-listings">
-            No listings match your search.
-        </p>
-    )}
+        <div className="platform-card-bottom">
+
+            <div>
+                <small>Asking price</small>
+
+                <strong>
+                    ₦{Number(item.price).toLocaleString("en-NG")}
+                </strong>
+            </div>
+
+            <button className="view-listing-btn">
+                View Listing →
+            </button>
+
+        </div>
+
+    </div>
+))}
+
+    {!loading && !error && filteredListings.length === 0 && (
+    <p className="no-listings">
+        No listings match your search.
+    </p>
+)}
 
 </div>
 
-                </div>
+                
 
 
-                {/* TRUST SECTION */}
-
-                <section className="platform-trust">
-
-                    <div>
-                        <span>🛡️</span>
-                        <div>
-                            <h3>Secure Transactions</h3>
-                            <p>Protect your payments and personal information.</p>
-                        </div>
-                    </div>
-
-                    <div>
-                        <span>🎧</span>
-                        <div>
-                            <h3>24/7 Support</h3>
-                            <p>Get help from our support team.</p>
-                        </div>
-                    </div>
-
-                    <div>
-                        <span>🤝</span>
-                        <div>
-                            <h3>Trusted Platform</h3>
-                            <p>Make informed decisions before proceeding.</p>
-                        </div>
-                    </div>
-
-                </section>
-
+                
             </section>
 
         </main>
+        <Footer />
         </div>
- 
+        
         </>
            );
 }

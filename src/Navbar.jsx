@@ -6,10 +6,15 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useTheme } from "./ThemeContext";
 
 
+
 function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const { darkMode, setDarkMode } = useTheme();
     const navigate = useNavigate();
+    const user = JSON.parse(localStorage.getItem("user") || "null");
+
+    const canCreateListing =
+        user?.role === "seller" || user?.role === "admin";
 
     function toggleTheme() {
         setDarkMode(!darkMode);
@@ -22,7 +27,7 @@ function Navbar() {
     return (
         <nav className="navbar">
             <div className="logo">
-                <img src={darkMode ? green_logo: black_logo} alt="Castmind Socials logo" />
+                <img src={darkMode ? green_logo : black_logo} alt="Castmind Socials logo" />
             </div>
 
             <button
@@ -36,9 +41,14 @@ function Navbar() {
             <div className={`nav-menu ${menuOpen ? "show" : ""}`}>
                 <ul className="navlink">
                     <NavLink to="/">Home</NavLink>
-                    <NavLink to="/about">How it works</NavLink>
+                    <NavLink to="/about">About us</NavLink>
                     <NavLink to="/categories" onClick={closeMenu}>Categories</NavLink>
                     <NavLink to="/contact-us">contact us</NavLink>
+                    {canCreateListing && (
+                        <NavLink to="/listing" onClick={closeMenu}>
+                            Listing
+                        </NavLink>
+                    )}
 
                 </ul>
 
@@ -51,7 +61,7 @@ function Navbar() {
                     </button>
 
                     <button id="but1" onClick={() =>
-                      navigate("/login")}>login</button>
+                        navigate("/login")}>login</button>
                     <button id="but2">Sign up</button>
                 </div>
             </div>

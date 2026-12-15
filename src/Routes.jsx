@@ -6,8 +6,10 @@ import PlatformPage from "./PlatformPage.jsx";
 import About from "./About.jsx";
 import Contact from "./Contact-us.jsx";
 import Form from "./login.jsx";
+import CreateListing from "./CreateListing.jsx";
+import ProtectedRoute from "./ProtectedRoute.jsx";
 
-function AppRoutes() {
+function AppRoutes({ darkMode, setDarkMode }) {
   return (
     <BrowserRouter>
       <Routes>
@@ -20,6 +22,18 @@ function AppRoutes() {
         <Route path="/about" element={<About />} />
         <Route path="/contact-us" element={<Contact />} />
         <Route path="/login" element={<Form />} />
+        <Route
+    path="/listing"
+    element={
+        <ProtectedRoute>
+            <CreateListing
+                darkMode={darkMode}
+                setDarkMode={setDarkMode}
+            />
+        </ProtectedRoute>
+    }
+/>
+    
       </Routes>
     </BrowserRouter>
   );

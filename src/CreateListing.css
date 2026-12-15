@@ -1,0 +1,171 @@
+
+.create-listing {
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+
+
+.create-container {
+    width: 90%;
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+    box-sizing: border-box;
+}
+
+.light .create-container {
+    background: white;
+    color: #111827;
+}
+
+.dark .create-container {
+    background: #1f2937;
+    color: white;
+}
+
+.create-container h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.create-container p {
+    margin-bottom: 30px;
+}
+
+.light .create-container p {
+    color: #6b7280;
+}
+
+.dark .create-container p {
+    color: #d1d5db;
+}
+
+
+.create-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.create-container label {
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.create-container input,
+.create-container textarea,
+.create-container select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.light .create-container input,
+.light .create-container textarea,
+.light .create-container select {
+    background: white;
+    color: #111827;
+}
+
+.dark .create-container input,
+.dark .create-container textarea,
+.dark .create-container select {
+    background: #374151;
+    color: white;
+    border-color: #4b5563;
+}
+
+.create-container input:focus,
+.create-container textarea:focus,
+.create-container select:focus {
+    border-color: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.create-container textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+
+.image-preview {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-top: 10px;
+    background: #f3f4f6;
+}
+
+
+.create-container button {
+    margin-top: 20px;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #10B981;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.create-container button:hover {
+    background: #059669;
+    transform: translateY(-2px);
+}
+
+
+@media (max-width: 600px) {
+    .create-container {
+        width: 90%;
+        padding: 20px;
+        margin: 30px auto;
+    }
+
+    .create-container h1 {
+        font-size: 24px;
+    }
+}
+/* DARK MODE */
+.create-listing.dark {
+    background-color: #111827;
+    color: white;
+}
+
+.create-listing.dark .create-container {
+    background-color: #1f2937;
+    color: white;
+}
+
+.create-listing.dark .create-container h1 {
+    color: white;
+}
+
+.create-listing.dark .create-container p {
+    color: #d1d5db;
+}
+
+.create-listing.dark .create-container input,
+.create-listing.dark .create-container textarea,
+.create-listing.dark .create-container select {
+    background-color: #374151;
+    color: white;
+    border-color: #4b5563;
+}
+
+.create-listing.dark .create-container input::placeholder,
+.create-listing.dark .create-container textarea::placeholder {
+    color: #d1d5db;
+}
