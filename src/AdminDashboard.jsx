@@ -96,31 +96,31 @@ function AdminDashboard() {
         }
     }
     async function updateRole(userId, role) {
-    try {
-        const response = await fetch(
-            `${API_URL}/admin/users/${userId}/role`,
-            {
-                method: "PATCH",
-                headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer ${token}`,
-                },
-                body: JSON.stringify({ role }),
+        try {
+            const response = await fetch(
+                `${API_URL}/admin/users/${userId}/role`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`,
+                    },
+                    body: JSON.stringify({ role }),
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to change role");
             }
-        );
 
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || "Unable to change role");
+            toast.success(data.message);
+            fetchUsers();
+        } catch (error) {
+            toast.error(error.message);
         }
-
-        toast.success(data.message);
-        fetchUsers();
-    } catch (error) {
-        toast.error(error.message);
     }
-}
 
     async function deleteUser(userId) {
         const confirmed = window.confirm(
@@ -207,21 +207,25 @@ function AdminDashboard() {
                                             <td>{user.name}</td>
                                             <td>{user.email}</td>
                                             <td>
-                                                <select
-                                                    value={user.role}
-                                                    onChange={(e) => updateRole(user._id, e.target.value)}
-                                                    disabled={user._id === currentUser?.id}
-                                                >
-                                                    <option value="buyer">Buyer</option>
-                                                    <option value="seller">Seller</option>
-                                                    <option value="admin">Admin</option>
-                                                </select>
+                                                {user.role === "superadmin" ? (
+                                                    <strong>Super Admin</strong>
+                                                ) : (
+                                                    <select
+                                                        value={user.role}
+                                                        onChange={(e) => updateRole(user._id, e.target.value)}
+                                                        disabled={user._id === currentUser?.id}
+                                                    >
+                                                        <option value="buyer">Buyer</option>
+                                                        <option value="seller">Seller</option>
+                                                        <option value="admin">Admin</option>
+                                                    </select>
+                                                )}
                                             </td>
                                             <td>
                                                 {user.isBlocked ? "Blocked" : "Active"}
                                             </td>
                                             <td className="admin-actions">
-                                                {user._id !== currentUser?.id && (
+                                                {user._id !== currentUser?.id && user.role !== "superadmin" && (
                                                     <>
                                                         <button
                                                             className="block-btn"

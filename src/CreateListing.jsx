@@ -1,19 +1,24 @@
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import "./CreateListing.css";
 import { useTheme } from "./ThemeContext";
 import toast from "react-hot-toast";
 
-function CreateListing( )  {
-     const { darkMode } = useTheme();
+function CreateListing() {
+    const { darkMode } = useTheme();
+
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [category, setCategory] = useState("Instagram");
     const [price, setPrice] = useState("");
     const [image, setImage] = useState(null);
     const [preview, setPreview] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const submittingRef = useRef(false);
+
     const API_URL = "https://cast-mind-socials-backend-1.onrender.com";
 
     function handleImageChange(e) {
@@ -25,87 +30,106 @@ function CreateListing( )  {
         }
     }
 
-async function handleSubmit(e) {
-    e.preventDefault();
+    async function handleSubmit(e) {
+        e.preventDefault();
 
-    const token = localStorage.getItem("token");
+        // Prevent repeated submissions
+        if (submittingRef.current) return;
 
-    if (!token) {
-        toast.error("Please log in first");
-        return;
-    }
+        const token = localStorage.getItem("token");
 
-    if (!image) {
-        toast.error("Please select an image");
-        return;
-    }
-
-    try {
-        
-        const formData = new FormData();
-        formData.append("image", image);
-
-      const uploadResponse = await fetch(
-    `${API_URL}/api/listings/upload-image`,
-    {
-        method: "POST",
-        headers: {
-            Authorization: `Bearer ${token}`
-        },
-        body: formData
-    }
-);
-
-        const uploadData = await uploadResponse.json();
-
-        if (!uploadResponse.ok) {
-            throw new Error(uploadData.message || "Image upload failed");
+        if (!token) {
+            toast.error("Please log in first");
+            return;
         }
 
-        
-       const listingResponse = await fetch(
-    `${API_URL}/api/listings`,
-    {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify({
-            title,
-            description,
-            category,
-            price: Number(price),
-            image: uploadData.imageUrl
-        })
-    }
-);
-        const listingData = await listingResponse.json();
-
-        if (!listingResponse.ok) {
-            throw new Error(listingData.message || "Listing creation failed");
+        if (!title.trim() || !description.trim() || !price || Number(price) <= 0) {
+            toast.error("Please complete all listing details");
+            return;
         }
 
-        toast.success("Listing created successfully!");
+        if (!image) {
+            toast.error("Please select an image");
+            return;
+        }
 
-        // Clear form
-        setTitle("");
-        setDescription("");
-        setCategory("Instagram");
-        setPrice("");
-        setImage(null);
-        setPreview("");
+        submittingRef.current = true;
+        setIsSubmitting(true);
 
-    } catch (error) {
-        console.error(error);
-        toast.error(error.message || "Something went wrong");
+        try {
+            const formData = new FormData();
+            formData.append("image", image);
+
+            const uploadResponse = await fetch(
+                `${API_URL}/api/listings/upload-image`,
+                {
+                    method: "POST",
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: formData
+                }
+            );
+
+            const uploadData = await uploadResponse.json();
+
+            if (!uploadResponse.ok) {
+                throw new Error(
+                    uploadData.message || "Image upload failed"
+                );
+            }
+
+            const listingResponse = await fetch(
+                `${API_URL}/api/listings`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        title: title.trim(),
+                        description: description.trim(),
+                        category,
+                        price: Number(price),
+                        image: uploadData.imageUrl,
+                        imageHash: uploadData.imageHash
+                    })
+                }
+            );
+
+            const listingData = await listingResponse.json();
+
+            if (!listingResponse.ok) {
+                throw new Error(
+                    listingData.message || "Listing creation failed"
+                );
+            }
+
+            toast.success("Listing created successfully!");
+
+            setTitle("");
+            setDescription("");
+            setCategory("Instagram");
+            setPrice("");
+            setImage(null);
+            setPreview("");
+
+            e.target.reset();
+
+        } catch (error) {
+            console.error(error);
+            toast.error(error.message || "Something went wrong");
+
+        } finally {
+            submittingRef.current = false;
+            setIsSubmitting(false);
+        }
     }
-}
 
     return (
-       <div className={darkMode ? "create-listing dark" : "create-listing light"}>
-    <Navbar  />
-    
+        <div className={darkMode ? "create-listing dark" : "create-listing light"}>
+            <Navbar />
 
             <div className="create-container">
                 <h1>Create a Listing</h1>
@@ -118,6 +142,7 @@ async function handleSubmit(e) {
                         placeholder="Enter listing title"
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
+                        disabled={isSubmitting}
                     />
 
                     <label>Description</label>
@@ -125,12 +150,14 @@ async function handleSubmit(e) {
                         placeholder="Describe your listing"
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
+                        disabled={isSubmitting}
                     />
 
                     <label>Category</label>
                     <select
                         value={category}
                         onChange={(e) => setCategory(e.target.value)}
+                        disabled={isSubmitting}
                     >
                         <option>Instagram</option>
                         <option>TikTok</option>
@@ -146,6 +173,7 @@ async function handleSubmit(e) {
                         placeholder="Enter price"
                         value={price}
                         onChange={(e) => setPrice(e.target.value)}
+                        disabled={isSubmitting}
                     />
 
                     <label>Upload Image</label>
@@ -153,6 +181,7 @@ async function handleSubmit(e) {
                         type="file"
                         accept="image/*"
                         onChange={handleImageChange}
+                        disabled={isSubmitting}
                     />
 
                     {preview && (
@@ -163,7 +192,9 @@ async function handleSubmit(e) {
                         />
                     )}
 
-                    <button type="submit">Create Listing</button>
+                    <button type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? "Creating Listing..." : "Create Listing"}
+                    </button>
                 </form>
             </div>
 

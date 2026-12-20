@@ -11,6 +11,9 @@ import ProtectedRoute from "./ProtectedRoute.jsx";
 import Signup from "./Signup.jsx";
 import AdminRoute from "./AdminRoutes.jsx";
 import AdminDashboard from "./AdminDashboard.jsx";
+import SuperAdminRoute from "./SuperAdminRoute.jsx";
+import SuperAdminDashboard from "./SuperAdminDashboard.jsx";
+import ListingDetails from "./ListingDetails";
 
 function AppRoutes({ darkMode, setDarkMode }) {
   return (
@@ -34,6 +37,18 @@ function AppRoutes({ darkMode, setDarkMode }) {
         <Route path="/contact-us" element={<Contact />} />
         <Route path="/login" element={<Form />} />
         <Route path="/signup" element={<Signup />} />
+        <Route
+    path="/superadmin-dashboard"
+    element={
+        <SuperAdminRoute>
+            <SuperAdminDashboard />
+        </SuperAdminRoute>
+    }
+/>
+<Route
+    path="/listing/:listingId"
+    element={<ListingDetails />}
+/>
         <Route
           path="/listing"
           element={

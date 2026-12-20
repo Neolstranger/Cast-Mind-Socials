@@ -287,10 +287,12 @@ useEffect(() => {
                 </strong>
             </div>
 
-            <button className="view-listing-btn">
-                View Listing →
-            </button>
-
+            <Link
+    to={`/listing/${item._id}`}
+    className="view-listing-btn"
+>
+    View Listing →
+</Link>
         </div>
 
     </div>
