@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 
 function FeaturedListings() {
@@ -63,7 +63,7 @@ function FeaturedListings() {
             <div className="listing-filters">
 
                 <select
-                    value={listingType} 
+                    value={listingType}
                     onChange={(e) => setListingType(e.target.value)}
                 >
                     <option value="All listing types">All listing types</option>
@@ -111,8 +111,16 @@ function FeaturedListings() {
                         </div>
 
                         <div className="listing-buttons">
-                            <button>View listing</button>
+
+                            <Link
+                                to={`/listing/${item._id}`}
+                                className="view-listing-btn"
+                            >
+                                View listing
+                            </Link>
+
                             <button>Contact</button>
+
                         </div>
 
                     </div>

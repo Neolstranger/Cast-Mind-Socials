@@ -16,6 +16,13 @@ function CreateListing() {
     const [image, setImage] = useState(null);
     const [preview, setPreview] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [deliveryMethod, setDeliveryMethod] = useState("manual");
+    const [credentials, setCredentials] = useState({
+        username: "",
+        password: "",
+        recoveryContact: "",
+        instructions: "",
+    });
 
     const submittingRef = useRef(false);
 
@@ -93,7 +100,10 @@ function CreateListing() {
                         category,
                         price: Number(price),
                         image: uploadData.imageUrl,
-                        imageHash: uploadData.imageHash
+                        imageHash: uploadData.imageHash,
+                        deliveryMethod,
+                        deliveryCredentials:
+                            deliveryMethod === "automatic" ? credentials : null,
                     })
                 }
             );
@@ -116,6 +126,14 @@ function CreateListing() {
             setPreview("");
 
             e.target.reset();
+            setDeliveryMethod("manual");
+
+setCredentials({
+    username: "",
+    password: "",
+    recoveryContact: "",
+    instructions: "",
+});
 
         } catch (error) {
             console.error(error);
@@ -175,7 +193,79 @@ function CreateListing() {
                         onChange={(e) => setPrice(e.target.value)}
                         disabled={isSubmitting}
                     />
+                    <label>Delivery Method</label>
 
+                    <select
+                        value={deliveryMethod}
+                        onChange={(e) => setDeliveryMethod(e.target.value)}
+                        disabled={isSubmitting}
+                    >
+                        <option value="manual">Manual Delivery</option>
+                        <option value="automatic">Automatic Delivery</option>
+                    </select>
+
+                    {deliveryMethod === "automatic" && (
+                        <>
+                            <h3>Account Delivery Information</h3>
+                            <p>
+                                These details will be securely stored and made available
+                                to the buyer after successful payment.
+                            </p>
+
+                            <label>Account Username or Email</label>
+                            <input
+                                type="text"
+                                value={credentials.username}
+                                onChange={(e) =>
+                                    setCredentials({
+                                        ...credentials,
+                                        username: e.target.value,
+                                    })
+                                }
+                                disabled={isSubmitting}
+                                required
+                            />
+
+                            <label>Account Password</label>
+                            <input
+                                type="password"
+                                value={credentials.password}
+                                onChange={(e) =>
+                                    setCredentials({
+                                        ...credentials,
+                                        password: e.target.value,
+                                    })
+                                }
+                                disabled={isSubmitting}
+                                required
+                            />
+
+                            <label>Recovery Email or Phone (Optional)</label>
+                            <input
+                                type="text"
+                                value={credentials.recoveryContact}
+                                onChange={(e) =>
+                                    setCredentials({
+                                        ...credentials,
+                                        recoveryContact: e.target.value,
+                                    })
+                                }
+                                disabled={isSubmitting}
+                            />
+
+                            <label>Additional Instructions (Optional)</label>
+                            <textarea
+                                value={credentials.instructions}
+                                onChange={(e) =>
+                                    setCredentials({
+                                        ...credentials,
+                                        instructions: e.target.value,
+                                    })
+                                }
+                                disabled={isSubmitting}
+                            />
+                        </>
+                    )}
                     <label>Upload Image</label>
                     <input
                         type="file"

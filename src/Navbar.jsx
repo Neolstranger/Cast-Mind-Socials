@@ -26,6 +26,8 @@ function Navbar() {
 
     const canCreateListing =
         ["seller", "admin", "superadmin"].includes(user?.role);
+    const canAccessSellerDashboard =
+        ["seller", "admin", "superadmin"].includes(user?.role);
     const [menuOpen, setMenuOpen] = useState(false);
     const { darkMode, setDarkMode } = useTheme();
     const navigate = useNavigate();
@@ -71,7 +73,13 @@ function Navbar() {
                             </Link>
                         </li>
                     )}
-
+                    {canAccessSellerDashboard && (
+                        <li>
+                            <Link to="/seller-dashboard" onClick={closeMenu}>
+                                Seller Dashboard
+                            </Link>
+                        </li>
+                    )}
                     <NavLink to="/">Home</NavLink>
                     <NavLink to="/about">About us</NavLink>
                     <NavLink to="/categories" onClick={closeMenu}>Categories</NavLink>

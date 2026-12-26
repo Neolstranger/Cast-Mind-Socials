@@ -13,6 +13,8 @@ function AdminDashboard() {
 
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [refundRequests, setRefundRequests] = useState([]);
+const [refundLoading, setRefundLoading] = useState(true);
 
     const token = localStorage.getItem("token");
     const currentUser = JSON.parse(localStorage.getItem("user") || "null");
@@ -39,9 +41,69 @@ function AdminDashboard() {
         }
     }
 
-    useEffect(() => {
-        fetchUsers();
-    }, []);
+    async function fetchRefundRequests() {
+    try {
+        const response = await fetch(
+            `${API_URL}/payments/refund-requests`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Unable to load refund requests"
+            );
+        }
+
+        setRefundRequests(data.orders || []);
+
+    } catch (error) {
+        toast.error(error.message);
+    } finally {
+        setRefundLoading(false);
+    }
+}
+async function approveRefund(orderId) {
+    const confirmed = window.confirm(
+        "Are you sure you want to approve this refund? This will submit a refund request to Paystack."
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const response = await fetch(
+            `${API_URL}/payments/${orderId}/approve-refund`,
+            {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to approve refund");
+        }
+
+        toast.success(data.message || "Refund submitted successfully");
+
+        fetchRefundRequests();
+
+    } catch (error) {
+        toast.error(error.message);
+    }
+}
+useEffect(() => {
+    fetchUsers();
+    fetchRefundRequests();
+}, []);
 
     async function updateStatus(userId, isBlocked) {
         try {
@@ -255,6 +317,72 @@ function AdminDashboard() {
                         </div>
                     )}
                 </div>
+                <div className="admin-users">
+    <h2>Refund Requests</h2>
+
+    {refundLoading ? (
+        <p>Loading refund requests...</p>
+    ) : refundRequests.length === 0 ? (
+        <p>No refund requests found.</p>
+    ) : (
+        <div className="admin-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Buyer</th>
+                        <th>Seller</th>
+                        <th>Listing</th>
+                        <th>Amount</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {refundRequests.map(order => (
+                        <tr key={order._id}>
+                            <td>
+                                {order.buyer?.name || "Unknown"}
+                            </td>
+
+                            <td>
+                                {order.seller?.name || "Unknown"}
+                            </td>
+
+                            <td>
+                                {order.listing?.title || "Deleted listing"}
+                            </td>
+
+                            <td>
+                                ₦{Number(order.amount || 0).toLocaleString()}
+                            </td>
+
+                            <td>
+                                {order.refundReason || "Not provided"}
+                            </td>
+
+                            <td>
+                                {order.refundStatus}
+                            </td>
+
+                            <td>
+                                {order.refundStatus === "requested" && (
+                                    <button
+                                        className="block-btn"
+                                        onClick={() => approveRefund(order._id)}
+                                    >
+                                        Approve Refund
+                                    </button>
+                                )}
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    )}
+</div>
             </main>
 
             <Footer />

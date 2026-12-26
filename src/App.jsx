@@ -4,8 +4,9 @@ import Navbar from "./Navbar";
 import Hero from "./Herosection";
 import "./index.css";
 import FeaturedListings from "./Listing";
-import PaystackPop from '@paystack/inline-js';
+import MyOrders from "./MyOrders";
 import Footer from "./Footer";
+import SessionTimeout from "./components/SessionTimeout";
 
 function App() {
     const { darkMode, setDarkMode } = useTheme();
@@ -14,9 +15,11 @@ function App() {
 
     return (
         <div className={darkMode ? "app dark" : "app light"}>
+            <SessionTimeout />
             <Navbar />
 
             <Hero />
+            
             <FeaturedListings darkMode={darkMode}
                 setDarkMode={setDarkMode} />
             <Footer />

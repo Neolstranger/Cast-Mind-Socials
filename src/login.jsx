@@ -1,20 +1,25 @@
-import { useState } from "react";
+
+import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import { FaRegEye } from "react-icons/fa";
-import { FaRegEyeSlash } from "react-icons/fa";
-
-
+import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 
 function Form() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
 
+    const submittingRef = useRef(false);
+    const navigate = useNavigate();
 
     async function handleLogin(e) {
         e.preventDefault();
+
+        if (submittingRef.current) return;
+
+        submittingRef.current = true;
+        setIsLoading(true);
 
         try {
             const response = await fetch(
@@ -24,10 +29,7 @@ function Form() {
                     headers: {
                         "Content-Type": "application/json"
                     },
-                    body: JSON.stringify({
-                        email,
-                        password
-                    })
+                    body: JSON.stringify({ email, password })
                 }
             );
 
@@ -35,11 +37,14 @@ function Form() {
 
             if (!response.ok) {
                 toast.error(data.message || "Login failed");
+                submittingRef.current = false;
+                setIsLoading(false);
                 return;
             }
 
             localStorage.setItem("token", data.token);
             localStorage.setItem("user", JSON.stringify(data.user));
+
             window.dispatchEvent(new Event("authChanged"));
 
             toast.success("Login successful!");
@@ -49,6 +54,9 @@ function Form() {
         } catch (error) {
             console.error("LOGIN ERROR:", error);
             toast.error(error.message || "Something went wrong");
+
+            submittingRef.current = false;
+            setIsLoading(false);
         }
     }
 
@@ -63,31 +71,37 @@ function Form() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
+                        disabled={isLoading}
                     />
 
-                   <div className="password-wrapper">
-    <input
-        className="login-input"
-        type={showPassword ? "text" : "password"}
-        placeholder="Password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        required
-    />
+                    <div className="password-wrapper">
+                        <input
+                            className="login-input"
+                            type={showPassword ? "text" : "password"}
+                            placeholder="Password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                            disabled={isLoading}
+                        />
 
-    <button
-        type="button"
-        className="password-toggle"
-        onClick={() => setShowPassword(!showPassword)}
-    >
-        {showPassword ? <FaRegEyeSlash /> : <FaRegEye />}
-    </button>
-</div>
+                        <button
+                            type="button"
+                            className="password-toggle"
+                            onClick={() => setShowPassword(!showPassword)}
+                            disabled={isLoading}
+                        >
+                            {showPassword ? <FaRegEyeSlash /> : <FaRegEye />}
+                        </button>
+                    </div>
 
-                    <button className="login-button" type="submit">
-                        Login
+                    <button
+                        className="login-button"
+                        type="submit"
+                        disabled={isLoading}
+                    >
+                        {isLoading ? "Logging in..." : "Login"}
                     </button>
-
                 </form>
             </div>
         </div>

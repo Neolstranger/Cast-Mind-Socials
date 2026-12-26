@@ -1,0 +1,205 @@
+
+.my-orders-page {
+    min-height: 70vh;
+    padding: 60px 7%;
+}
+
+.my-orders-heading {
+    margin-bottom: 40px;
+}
+
+.my-orders-heading span {
+    color: #10B981;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.my-orders-heading h1 {
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.my-orders-heading p {
+    opacity: 0.7;
+}
+
+.empty-orders {
+    padding: 60px 20px;
+    text-align: center;
+    border: 1px solid #a3f1d7;
+    border-radius: 12px;
+}
+
+.empty-orders h2 {
+    margin-bottom: 10px;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.order-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 20px;
+    border: 1px solid #a3f1d7;
+    border-radius: 12px;
+    background: rgba(16, 185, 129, 0.04);
+}
+
+.order-card-image {
+    width: 180px;
+    height: 150px;
+    flex-shrink: 0;
+}
+
+.order-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.order-card-info {
+    flex: 1;
+}
+
+.order-card-info h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.order-card-info p {
+    margin: 8px 0;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.empty-orders,
+.order-card {
+    color: inherit;
+}
+
+@media (max-width: 650px) {
+    .my-orders-page {
+        padding: 40px 5%;
+    }
+
+    .my-orders-heading h1 {
+        font-size: 28px;
+    }
+
+    .order-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .order-card-image {
+        width: 100%;
+        height: 200px;
+    }
+
+    .order-card-info h2 {
+        font-size: 18px;
+    }
+}
+.request-refund-btn {
+    margin-top: 15px;
+    padding: 11px 20px;
+    background: #10B981;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.request-refund-btn:hover {
+    background: #059669;
+}
+
+.view-delivery-btn {
+    background: #10B981;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.view-delivery-btn:hover {
+    background: #059669;
+}
+
+.view-delivery-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.delivery-details {
+    margin-top: 18px;
+    padding: 20px;
+    border: 1px solid #10B981;
+    border-radius: 12px;
+    background: rgba(16, 185, 129, 0.06);
+    width: 100%;
+}
+
+.delivery-details-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.delivery-details-heading h3 {
+    margin: 0;
+}
+
+.close-delivery-btn {
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: inherit;
+}
+
+.credential-item {
+    margin-bottom: 15px;
+}
+
+.credential-item span {
+    display: block;
+    font-size: 13px;
+    color: #10B981;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.credential-item p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.password-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.password-field button {
+    background: transparent;
+    border: 1px solid #10B981;
+    color: #10B981;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}

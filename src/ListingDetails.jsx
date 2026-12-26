@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect,useRef } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useTheme } from "./ThemeContext";
 import Navbar from "./Navbar";
@@ -16,6 +16,7 @@ function ListingDetails() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [buying, setBuying] = useState(false);
+    const buyingRef = useRef(false);
 
     // Fetch the selected listing
     useEffect(() => {
@@ -54,51 +55,57 @@ function ListingDetails() {
     }, [listingId]);
 
     // Initialize Paystack payment
-    const handlePurchase = async () => {
-        const token = localStorage.getItem("token");
+        const handlePurchase = async () => {
+    if (buyingRef.current) return;
 
-        if (!token) {
-            alert("Please log in before purchasing.");
-            return;
-        }
+    const token = localStorage.getItem("token");
 
-        try {
-            setBuying(true);
-            setError("");
+    if (!token) {
+        alert("Please log in before purchasing.");
+        return;
+    }
 
-            const response = await fetch(
-                `${API_URL}/api/payments/initialize`,
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        Authorization: `Bearer ${token}`,
-                    },
-                    body: JSON.stringify({
-                        listingId: listing._id,
-                    }),
-                }
+    if (!listing || !isAvailable) return;
+
+    buyingRef.current = true;
+    setBuying(true);
+    setError("");
+
+    try {
+        const response = await fetch(
+            `${API_URL}/api/payments/initialize`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({
+                    listingId: listing._id,
+                }),
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Unable to initialize payment"
             );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(
-                    data.message || "Unable to initialize payment"
-                );
-            }
-
-            if (!data.authorizationUrl) {
-                throw new Error("Paystack checkout URL was not returned");
-            }
-
-            window.location.href = data.authorizationUrl;
-
-        } catch (err) {
-            setError(err.message);
-            setBuying(false);
         }
-    };
+
+        if (!data.authorizationUrl) {
+            throw new Error("Paystack checkout URL was not returned");
+        }
+
+        window.location.href = data.authorizationUrl;
+
+    } catch (err) {
+        setError(err.message);
+        buyingRef.current = false;
+        setBuying(false);
+    }
+};
 
     if (loading) {
         return <p>Loading listing...</p>;

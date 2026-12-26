@@ -1,9 +1,9 @@
-import "./Signup.css"
-import { useState } from "react";
+
+import "./Signup.css";
+import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import { FaRegEye } from "react-icons/fa";
-import { FaRegEyeSlash } from "react-icons/fa";
+import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 
 function Signup() {
     const [name, setName] = useState("");
@@ -12,11 +12,15 @@ function Signup() {
     const [confirmPassword, setConfirmPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
 
+    const submittingRef = useRef(false);
     const navigate = useNavigate();
 
     async function handleSignup(e) {
         e.preventDefault();
+
+        if (submittingRef.current) return;
 
         if (password !== confirmPassword) {
             toast.error("Passwords do not match");
@@ -27,6 +31,9 @@ function Signup() {
             toast.error("Password must be at least 6 characters");
             return;
         }
+
+        submittingRef.current = true;
+        setIsLoading(true);
 
         try {
             const response = await fetch(
@@ -48,15 +55,22 @@ function Signup() {
 
             if (!response.ok) {
                 toast.error(data.message || "Registration failed");
+
+                submittingRef.current = false;
+                setIsLoading(false);
                 return;
             }
 
             toast.success("Account created successfully!");
+
             navigate("/login");
 
         } catch (error) {
             console.error("SIGNUP ERROR:", error);
             toast.error(error.message || "Something went wrong");
+
+            submittingRef.current = false;
+            setIsLoading(false);
         }
     }
 
@@ -73,6 +87,7 @@ function Signup() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         required
+                        disabled={isLoading}
                     />
 
                     <input
@@ -81,6 +96,7 @@ function Signup() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
+                        disabled={isLoading}
                     />
 
                     <div className="password-field">
@@ -90,41 +106,47 @@ function Signup() {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             required
+                            disabled={isLoading}
                         />
 
                         <button
                             type="button"
                             className="show-password"
                             onClick={() => setShowPassword(!showPassword)}
+                            disabled={isLoading}
                         >
                             {showPassword ? <FaRegEyeSlash /> : <FaRegEye />}
                         </button>
-                    </div>       <div className="password-field">
+                    </div>
+
+                    <div className="password-field">
                         <input
                             type={showConfirmPassword ? "text" : "password"}
                             placeholder="Confirm password"
                             value={confirmPassword}
                             onChange={(e) => setConfirmPassword(e.target.value)}
                             required
+                            disabled={isLoading}
                         />
 
                         <button
                             type="button"
                             className="show-password"
                             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                            disabled={isLoading}
                         >
                             {showConfirmPassword ? <FaRegEyeSlash /> : <FaRegEye />}
                         </button>
                     </div>
 
-                    <button type="submit">
-                        Create Account
+                    <button type="submit" disabled={isLoading}>
+                        {isLoading ? "Creating Account..." : "Create Account"}
                     </button>
                 </form>
 
                 <p>
                     Already have an account?{" "}
-                    <span onClick={() => navigate("/login")}>
+                    <span onClick={() => !isLoading && navigate("/login")}>
                         Login
                     </span>
                 </p>

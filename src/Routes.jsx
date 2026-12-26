@@ -14,7 +14,9 @@ import AdminDashboard from "./AdminDashboard.jsx";
 import SuperAdminRoute from "./SuperAdminRoute.jsx";
 import SuperAdminDashboard from "./SuperAdminDashboard.jsx";
 import ListingDetails from "./ListingDetails";
-
+import SellerDashboard from "./SellerDashboard.jsx";
+import MyOrders from "./MyOrders";
+import PaymentCallback from "./PaymentCallback";
 function AppRoutes({ darkMode, setDarkMode }) {
   return (
     <BrowserRouter>
@@ -38,17 +40,17 @@ function AppRoutes({ darkMode, setDarkMode }) {
         <Route path="/login" element={<Form />} />
         <Route path="/signup" element={<Signup />} />
         <Route
-    path="/superadmin-dashboard"
-    element={
-        <SuperAdminRoute>
-            <SuperAdminDashboard />
-        </SuperAdminRoute>
-    }
-/>
-<Route
-    path="/listing/:listingId"
-    element={<ListingDetails />}
-/>
+          path="/superadmin-dashboard"
+          element={
+            <SuperAdminRoute>
+              <SuperAdminDashboard />
+            </SuperAdminRoute>
+          }
+        />
+        <Route
+          path="/listing/:listingId"
+          element={<ListingDetails />}
+        />
         <Route
           path="/listing"
           element={
@@ -60,8 +62,25 @@ function AppRoutes({ darkMode, setDarkMode }) {
             </ProtectedRoute>
           }
         />
-
+        <Route
+          path="/seller-dashboard"
+          element={
+            <ProtectedRoute>
+              <SellerDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/my-orders" element={<MyOrders />} />
+        <Route
+          path="/my-orders"
+          element={
+            <ProtectedRoute>
+              <MyOrders />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
+
     </BrowserRouter>
   );
 }

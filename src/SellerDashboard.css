@@ -1,0 +1,71 @@
+
+.submit-delivery-btn {
+    background: #10B981;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.submit-delivery-btn:hover {
+    background: #059669;
+}
+
+.seller-delivery-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #10B981;
+    border-radius: 12px;
+}
+
+.seller-delivery-form input,
+.seller-delivery-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #aaa;
+    border-radius: 7px;
+    font: inherit;
+    background: transparent;
+    color: inherit;
+}
+
+.seller-delivery-form label {
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.delivery-form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.delivery-form-actions button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #10B981;
+    color: white;
+}
+
+.delivery-form-actions button:last-child {
+    background: #666;
+}
+
+.delivery-form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.delivery-submitted {
+    color: #10B981;
+    font-weight: 600;
+}
