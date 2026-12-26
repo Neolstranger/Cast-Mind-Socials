@@ -15,7 +15,7 @@ function App() {
 
     return (
         <div className={darkMode ? "app dark" : "app light"}>
-            <SessionTimeout />
+            
             <Navbar />
 
             <Hero />

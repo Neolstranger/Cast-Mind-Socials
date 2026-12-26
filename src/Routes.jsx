@@ -17,9 +17,12 @@ import ListingDetails from "./ListingDetails";
 import SellerDashboard from "./SellerDashboard.jsx";
 import MyOrders from "./MyOrders";
 import PaymentCallback from "./PaymentCallback";
+import SessionTimeout from "./SessionTimeout";
+
 function AppRoutes({ darkMode, setDarkMode }) {
   return (
     <BrowserRouter>
+    <SessionTimeout />
       <Routes>
         <Route
           path="/admin-dashboard"
@@ -79,6 +82,7 @@ function AppRoutes({ darkMode, setDarkMode }) {
             </ProtectedRoute>
           }
         />
+        <Route path="/payment/callback" element={<PaymentCallback />} />
       </Routes>
 
     </BrowserRouter>

@@ -1,4 +1,3 @@
-
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -38,7 +37,6 @@ function SessionTimeout() {
             window.addEventListener(event, resetTimer);
         });
 
-        // Start the timer when the component mounts
         resetTimer();
 
         return () => {
