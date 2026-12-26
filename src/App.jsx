@@ -6,7 +6,6 @@ import "./index.css";
 import FeaturedListings from "./Listing";
 import MyOrders from "./MyOrders";
 import Footer from "./Footer";
-import SessionTimeout from "./components/SessionTimeout";
 
 function App() {
     const { darkMode, setDarkMode } = useTheme();
