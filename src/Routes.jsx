@@ -67,12 +67,9 @@ function AppRoutes({ darkMode, setDarkMode }) {
         />
         <Route
           path="/seller-dashboard"
-          element={
-            <ProtectedRoute>
-              <SellerDashboard />
-            </ProtectedRoute>
-          }
+          element={<SellerRoute><SellerDashboard /></SellerRoute>}
         />
+
         <Route
           path="/my-orders"
           element={

@@ -2,11 +2,10 @@
 import { Navigate } from "react-router-dom";
 
 function ProtectedRoute({ children }) {
+    const token = localStorage.getItem("token");
     const user = JSON.parse(localStorage.getItem("user") || "null");
 
-    const allowedRoles = ["seller", "admin", "superadmin"];
-
-    if (!user || !allowedRoles.includes(user.role)) {
+    if (!token || !user) {
         return <Navigate to="/login" replace />;
     }
 
