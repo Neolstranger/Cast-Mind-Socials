@@ -13,6 +13,8 @@ function Form() {
     const submittingRef = useRef(false);
     const navigate = useNavigate();
 
+    window.dispatchEvent(new Event("authChanged"));
+    
     async function handleLogin(e) {
         e.preventDefault();
 

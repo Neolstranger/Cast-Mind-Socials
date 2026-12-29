@@ -50,7 +50,7 @@ function Signup() {
                     })
                 }
             );
-
+            window.dispatchEvent(new Event("authChanged"));
             const data = await response.json();
 
             if (!response.ok) {
