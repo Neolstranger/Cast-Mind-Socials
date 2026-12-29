@@ -1783,3 +1783,72 @@ body,
         display: none;
     }
 }
+.account-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.account-btn {
+    background: #10B981;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.account-dropdown {
+    position: absolute;
+    top: 115%;
+    right: 0;
+    min-width: 190px;
+    background: white;
+    border: 1px solid #a3f1d7;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.account-dropdown a,
+.account-dropdown button {
+    padding: 12px 15px;
+    text-decoration: none;
+    color: #111;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.account-dropdown a:hover,
+.account-dropdown button:hover {
+    background: #e8fff5;
+    color: #059669;
+}
+@media (max-width: 768px) {
+    .account-menu {
+        width: 100%;
+    }
+
+    .account-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .account-dropdown {
+        position: static;
+        width: 100%;
+        margin-top: 8px;
+        box-shadow: none;
+    }
+
+    .account-dropdown a,
+    .account-dropdown button {
+        text-align: center;
+    }
+}

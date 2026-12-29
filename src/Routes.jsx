@@ -22,7 +22,7 @@ import SessionTimeout from "./SessionTimeout";
 function AppRoutes({ darkMode, setDarkMode }) {
   return (
     <BrowserRouter>
-    <SessionTimeout />
+      <SessionTimeout />
       <Routes>
         <Route
           path="/admin-dashboard"
@@ -73,7 +73,14 @@ function AppRoutes({ darkMode, setDarkMode }) {
             </ProtectedRoute>
           }
         />
-        <Route path="/my-orders" element={<MyOrders />} />
+        <Route
+          path="/my-orders"
+          element={
+            <ProtectedRoute>
+              <MyOrders />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/my-orders"
           element={
