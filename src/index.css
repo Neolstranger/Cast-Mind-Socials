@@ -1,48 +1,47 @@
+* {
+    box-sizing: border-box;
+}
+
 html,
-body {
+body,
+#root {
     width: 100%;
     min-height: 100%;
     margin: 0;
     padding: 0;
 }
 
-
 html,
 body {
     overflow-x: hidden;
 }
 
+body {
+    font-family: Inter, Arial, sans-serif;
+    min-width: 320px;
+    display: block;
+}
+
 #root {
     min-height: 100vh;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-
-body {
-    margin: 0;
-    font-family: Inter, Arial, sans-serif;
-    overflow-x: hidden;
-     display: block;
-    min-width: 320px;
-
-
+    min-height: 100dvh;
 }
 
 .app {
+    width: 100%;
     min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
     transition: background 0.3s ease, color 0.3s ease;
-     min-height: 100vh;
+
     --nav-bg: #111827;
     --nav-text: #ffffff;
     --hero-text: #ffffff;
     --hero-start: #064e3b;
     --hero-end: #10B981;
     --card-bg: rgba(255, 255, 255, 0.12);
-    margin: 0;
 }
+
 .app.dark {
     background: #0B0F19;
     color: #ffffff;
@@ -61,13 +60,12 @@ body {
     --hero-text: #10251c;
     --hero-start: #d1fae5;
     --hero-end: #6ee7b7;
-    --card-bg: rgba(255,255,255,0.45);
+    --card-bg: rgba(255, 255, 255, 0.45);
 
     --category-bg: #ffffff;
     --browse-bg: #f5f7fb;
     --text-color: #17211d;
 }
-
 
 .navbar {
     display: flex;
@@ -1851,5 +1849,32 @@ body,
     .account-dropdown a,
     .account-dropdown button {
         text-align: center;
+    }
+}
+@media screen and (max-width: 900px) and (orientation: landscape) {
+    .hero {
+        width: 100%;
+        padding: 20px 5%;
+        gap: 20px;
+    }
+
+    .hero h1 {
+        font-size: clamp(24px, 3.5vw, 36px);
+        line-height: 1.2;
+    }
+
+    .hero h2 {
+        font-size: clamp(18px, 2.8vw, 26px);
+        line-height: 1.3;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .hero2 {
+        width: 100%;
+        max-width: 100%;
     }
 }
