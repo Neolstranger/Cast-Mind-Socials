@@ -18,6 +18,7 @@ import SellerDashboard from "./SellerDashboard.jsx";
 import MyOrders from "./MyOrders";
 import PaymentCallback from "./PaymentCallback";
 import SessionTimeout from "./SessionTimeout";
+import SellerRoute from "./SellerRoute.jsx";
 
 function AppRoutes({ darkMode, setDarkMode }) {
   return (
