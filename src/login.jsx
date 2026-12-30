@@ -15,52 +15,62 @@ function Form() {
 
     window.dispatchEvent(new Event("authChanged"));
     
-    async function handleLogin(e) {
-        e.preventDefault();
+    
+async function handleLogin(e) {
+    e.preventDefault();
 
-        if (submittingRef.current) return;
+    if (submittingRef.current) return;
 
-        submittingRef.current = true;
-        setIsLoading(true);
+    submittingRef.current = true;
+    setIsLoading(true);
 
-        try {
-            const response = await fetch(
-                "https://cast-mind-socials-backend-1.onrender.com/api/users/login",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({ email, password })
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                toast.error(data.message || "Login failed");
-                submittingRef.current = false;
-                setIsLoading(false);
-                return;
+    try {
+        const response = await fetch(
+            "https://cast-mind-socials-backend-1.onrender.com/api/users/login",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email.trim().toLowerCase(),
+                    password
+                })
             }
+        );
 
-            localStorage.setItem("token", data.token);
-            localStorage.setItem("user", JSON.stringify(data.user));
+        const data = await response.json();
 
-            window.dispatchEvent(new Event("authChanged"));
-
-            toast.success("Login successful!");
-
-            navigate("/");
-
-        } catch (error) {
-            console.error("LOGIN ERROR:", error);
-            toast.error(error.message || "Something went wrong");
-
-            submittingRef.current = false;
-            setIsLoading(false);
+        if (response.status === 429) {
+            toast.error(
+                data.message || "Too many login attempts. Please try again later."
+            );
+            return;
         }
+
+        if (!response.ok) {
+            toast.error(data.message || "Login failed");
+            return;
+        }
+
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+
+        window.dispatchEvent(new Event("authChanged"));
+
+        toast.success("Login successful!");
+
+        navigate("/");
+
+    } catch (error) {
+        console.error("LOGIN ERROR:", error);
+        toast.error(error.message || "Something went wrong");
+
+    } finally {
+        submittingRef.current = false;
+        setIsLoading(false);
     }
+}
 
     return (
         <div className="form">
