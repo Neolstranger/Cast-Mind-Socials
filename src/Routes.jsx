@@ -21,6 +21,8 @@ import SessionTimeout from "./SessionTimeout";
 import SellerRoute from "./SellerRoute.jsx";
 import ForgotPassword from "./ForgotPassword";
 import ResetPassword from "./ResetPassword";
+import VerifyEmail from "./pages/VerifyEmail";
+import ResendVerification from "./pages/ResendVerification";
 
 function AppRoutes({ darkMode, setDarkMode }) {
   return (
@@ -45,6 +47,8 @@ function AppRoutes({ darkMode, setDarkMode }) {
         <Route path="/contact-us" element={<Contact />} />
         <Route path="/login" element={<Form />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/verify-email" element={<VerifyEmail />} />
+        <Route path="/resend-verification" element={<ResendVerification />} />
         <Route
           path="/superadmin-dashboard"
           element={

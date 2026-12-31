@@ -4,6 +4,9 @@ import { useTheme } from "./ThemeContext";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import toast from "react-hot-toast";
+import SellerListings from "./SellerListings";
+import SellerPayoutAccount from "./SellerPayoutAccount";
+import SellerEarnings from "./SellerEarnings";
 
 const API_URL = "https://cast-mind-socials-backend-1.onrender.com";
 
@@ -139,9 +142,10 @@ function SellerDashboard() {
             <Navbar />
 
             <main className="seller-dashboard">
+                
                 <h1>Seller Dashboard</h1>
                 <p>Manage your sales and customer orders.</p>
-
+                <SellerListings />
                 {loading && <p>Loading orders...</p>}
 
                 {error && <p className="error-message">{error}</p>}
@@ -149,7 +153,8 @@ function SellerDashboard() {
                 {!loading && !error && orders.length === 0 && (
                     <p>You don't have any orders yet.</p>
                 )}
-
+                <SellerPayoutAccount />
+                 <SellerEarnings />
                 <div className="seller-orders">
                     {orders.map((order) => (
                         <div className="seller-order-card" key={order._id}>
