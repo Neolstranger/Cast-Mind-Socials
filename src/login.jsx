@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -13,7 +13,7 @@ function Form() {
     const submittingRef = useRef(false);
     const navigate = useNavigate();
 
-    window.dispatchEvent(new Event("authChanged"));
+    
     
     
 async function handleLogin(e) {
@@ -114,6 +114,7 @@ async function handleLogin(e) {
                     >
                         {isLoading ? "Logging in..." : "Login"}
                     </button>
+                    <Link to="/forgot-password">Forgot password?</Link>
                 </form>
             </div>
         </div>

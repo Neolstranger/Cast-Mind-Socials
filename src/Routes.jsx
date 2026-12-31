@@ -19,6 +19,8 @@ import MyOrders from "./MyOrders";
 import PaymentCallback from "./PaymentCallback";
 import SessionTimeout from "./SessionTimeout";
 import SellerRoute from "./SellerRoute.jsx";
+import ForgotPassword from "./ForgotPassword";
+import ResetPassword from "./ResetPassword";
 
 function AppRoutes({ darkMode, setDarkMode }) {
   return (
@@ -51,6 +53,7 @@ function AppRoutes({ darkMode, setDarkMode }) {
             </SuperAdminRoute>
           }
         />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route
           path="/listing/:listingId"
           element={<ListingDetails />}
@@ -87,6 +90,8 @@ function AppRoutes({ darkMode, setDarkMode }) {
             </ProtectedRoute>
           }
         />
+        <Route path="/reset-password" element={<ResetPassword />} />
+
         <Route path="/payment/callback" element={<PaymentCallback />} />
       </Routes>
 

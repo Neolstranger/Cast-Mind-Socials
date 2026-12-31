@@ -17,6 +17,7 @@ function Signup() {
     const submittingRef = useRef(false);
     const navigate = useNavigate();
 
+
     async function handleSignup(e) {
         e.preventDefault();
 
@@ -27,8 +28,8 @@ function Signup() {
             return;
         }
 
-        if (password.length < 6) {
-            toast.error("Password must be at least 6 characters");
+        if (password.length < 8) {
+            toast.error("Password must be at least 8 characters");
             return;
         }
 
@@ -44,24 +45,31 @@ function Signup() {
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({
-                        name,
-                        email,
+                        name: name.trim(),
+                        email: email.trim().toLowerCase(),
                         password
                     })
                 }
             );
-            window.dispatchEvent(new Event("authChanged"));
+
             const data = await response.json();
 
-            if (!response.ok) {
-                toast.error(data.message || "Registration failed");
-
-                submittingRef.current = false;
-                setIsLoading(false);
+            if (response.status === 429) {
+                toast.error(
+                    data.message ||
+                    "Too many registration attempts. Please try again later."
+                );
                 return;
             }
 
-            toast.success("Account created successfully!");
+            if (!response.ok) {
+                toast.error(data.message || "Registration failed");
+                return;
+            }
+
+            toast.success(
+                data.message || "Account created successfully! Check your email for verification."
+            );
 
             navigate("/login");
 
@@ -69,6 +77,7 @@ function Signup() {
             console.error("SIGNUP ERROR:", error);
             toast.error(error.message || "Something went wrong");
 
+        } finally {
             submittingRef.current = false;
             setIsLoading(false);
         }
