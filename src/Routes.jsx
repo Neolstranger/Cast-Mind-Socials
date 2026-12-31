@@ -21,8 +21,8 @@ import SessionTimeout from "./SessionTimeout";
 import SellerRoute from "./SellerRoute.jsx";
 import ForgotPassword from "./ForgotPassword";
 import ResetPassword from "./ResetPassword";
-import VerifyEmail from "./pages/VerifyEmail";
-import ResendVerification from "./pages/ResendVerification";
+import VerifyEmail from "./VerifyEmail";
+import ResendVerification from "./ResendVerification";
 
 function AppRoutes({ darkMode, setDarkMode }) {
   return (
